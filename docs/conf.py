@@ -54,6 +54,10 @@ rst_prolog = """
 
     <br><br><br>
 
+.. warning::
+    **Qiskit Nature is no longer maintained.**
+    See the `replacement guide <https://qisk.it/nature-replacement-guide>`__ for maintained alternatives.
+
 .. |version| replace:: {0}
 """.format(
     release
@@ -65,6 +69,10 @@ nbsphinx_prolog = """
 
     .. role:: raw-html(raw)
         :format: html
+
+    .. warning::
+        **Qiskit Nature is no longer maintained.**
+        See the `replacement guide <https://qisk.it/nature-replacement-guide>`__ for maintained alternatives.
 
     .. note::
         This page was generated from `docs/{{ docname }}`__.
