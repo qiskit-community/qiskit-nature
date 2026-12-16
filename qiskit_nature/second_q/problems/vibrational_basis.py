@@ -1,6 +1,6 @@
 # This code is part of a Qiskit project.
 #
-# (C) Copyright IBM 2021, 2025.
+# (C) Copyright IBM 2021, 2026.
 #
 # This code is licensed under the Apache License, Version 2.0. You may
 # obtain a copy of this license in the LICENSE.txt file in the root directory
@@ -109,7 +109,11 @@ class VibrationalBasis(ABC):
         # involved modes: each entry in this list is a list of tuples of the form:
         #   (mode_index, modal_index_1, modal_index_2)
         index_list = list(
-            zip(cycle([mode]), *np.tril_indices(self.num_modals[mode - 1])) for mode in powers
+            zip(
+                cycle([mode]),
+                *(idx.tolist() for idx in np.tril_indices(self.num_modals[mode - 1])),
+            )
+            for mode in powers
         )
 
         # now we can iterate the product of all index lists (the cartesian product is equivalent to

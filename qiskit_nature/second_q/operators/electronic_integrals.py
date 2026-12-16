@@ -1,6 +1,6 @@
 # This code is part of a Qiskit project.
 #
-# (C) Copyright IBM 2022, 2025.
+# (C) Copyright IBM 2022, 2026.
 #
 # This code is licensed under the Apache License, Version 2.0. You may
 # obtain a copy of this license in the LICENSE.txt file in the root directory
@@ -265,7 +265,7 @@ class ElectronicIntegrals(LinearMixin):
             # we delegate the conjugation to the objects themselves
             return PolynomialTensor({"++--": two_body_ba.conjugate()}, validate=False)
 
-        alpha_beta = cast(Tensor, np.moveaxis(two_body_ba, (0, 1), (2, 3)))
+        alpha_beta = np.moveaxis(two_body_ba, (0, 1), (2, 3))
         return PolynomialTensor({"++--": alpha_beta}, validate=False)
 
     @property

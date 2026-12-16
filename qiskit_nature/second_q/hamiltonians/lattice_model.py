@@ -1,6 +1,6 @@
 # This code is part of a Qiskit project.
 #
-# (C) Copyright IBM 2021, 2023.
+# (C) Copyright IBM 2021, 2026.
 #
 # This code is licensed under the Apache License, Version 2.0. You may
 # obtain a copy of this license in the LICENSE.txt file in the root directory
@@ -12,13 +12,15 @@
 
 """The lattice model class."""
 
+from abc import ABC
+
 import numpy as np
 
 from .hamiltonian import Hamiltonian
 from .lattices import Lattice
 
 
-class LatticeModel(Hamiltonian):
+class LatticeModel(Hamiltonian, ABC):
     """The lattice model."""
 
     def __init__(self, lattice: Lattice) -> None:
