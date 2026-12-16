@@ -14,6 +14,8 @@
 
 from __future__ import annotations
 
+from abc import ABC
+
 from qiskit.quantum_info import SparsePauliOp
 
 from qiskit_nature.second_q.operators import SpinOp
@@ -21,7 +23,7 @@ from qiskit_nature.second_q.operators import SpinOp
 from .qubit_mapper import ListOrDictType, QubitMapper
 
 
-class SpinMapper(QubitMapper):
+class SpinMapper(QubitMapper, ABC):
     """Mapper of Spin Operator to Qubit Operator"""
 
     def map(

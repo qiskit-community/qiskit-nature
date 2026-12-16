@@ -14,6 +14,8 @@
 
 from __future__ import annotations
 
+from abc import ABC
+
 from qiskit.quantum_info import SparsePauliOp
 
 from qiskit_nature.second_q.operators import FermionicOp
@@ -21,7 +23,7 @@ from qiskit_nature.second_q.operators import FermionicOp
 from .qubit_mapper import ListOrDictType, QubitMapper
 
 
-class FermionicMapper(QubitMapper):
+class FermionicMapper(QubitMapper, ABC):
     """Mapper of Fermionic Operator to Qubit Operator"""
 
     def map(

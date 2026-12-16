@@ -547,6 +547,7 @@ class TestElectronicIntegrals(QiskitNatureTestCase):
 
     def test_split(self):
         """Test ElectronicIntegrals.split"""
+        # pylint: disable=unbalanced-tuple-unpacking
         one_body_1 = np.random.random((4, 4))
         exp1a, exp1b = np.hsplit(one_body_1, [2])
         one_body_2 = np.random.random((4, 4))

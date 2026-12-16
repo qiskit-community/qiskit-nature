@@ -14,6 +14,8 @@
 
 from __future__ import annotations
 
+from abc import ABC
+
 from qiskit.quantum_info import SparsePauliOp
 
 from qiskit_nature.second_q.operators import BosonicOp
@@ -21,7 +23,7 @@ from qiskit_nature.second_q.operators import BosonicOp
 from .qubit_mapper import ListOrDictType, QubitMapper
 
 
-class BosonicMapper(QubitMapper):
+class BosonicMapper(QubitMapper, ABC):
     """Mapper of Bosonic Operator to Qubit Operator
 
     The following attributes can be read and updated once the ``BosonicMapper`` object

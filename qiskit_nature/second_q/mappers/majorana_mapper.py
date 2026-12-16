@@ -14,6 +14,8 @@
 
 from __future__ import annotations
 
+from abc import ABC
+
 from qiskit.quantum_info import SparsePauliOp
 
 from qiskit_nature.second_q.operators import MajoranaOp
@@ -21,7 +23,7 @@ from qiskit_nature.second_q.operators import MajoranaOp
 from .qubit_mapper import ListOrDictType, QubitMapper
 
 
-class MajoranaMapper(QubitMapper):
+class MajoranaMapper(QubitMapper, ABC):
     """Mapper of Majorana Operator to Qubit Operator"""
 
     def map(

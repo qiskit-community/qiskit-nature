@@ -12,13 +12,15 @@
 
 """The lattice model class."""
 
+from abc import ABC
+
 import numpy as np
 
 from .hamiltonian import Hamiltonian
 from .lattices import Lattice
 
 
-class LatticeModel(Hamiltonian):
+class LatticeModel(Hamiltonian, ABC):
     """The lattice model."""
 
     def __init__(self, lattice: Lattice) -> None:

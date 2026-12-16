@@ -14,6 +14,8 @@
 
 from __future__ import annotations
 
+from abc import ABC
+
 from qiskit.quantum_info import SparsePauliOp
 
 from qiskit_nature.second_q.operators import VibrationalOp
@@ -21,7 +23,7 @@ from qiskit_nature.second_q.operators import VibrationalOp
 from .qubit_mapper import ListOrDictType, QubitMapper
 
 
-class VibrationalMapper(QubitMapper):
+class VibrationalMapper(QubitMapper, ABC):
     """Mapper of Vibrational Operator to Qubit Operator"""
 
     def map(
