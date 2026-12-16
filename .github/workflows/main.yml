@@ -155,18 +155,13 @@ jobs:
         continue-on-error: true
         with:
           miniforge-version: latest
-        if: ${{ matrix.os == 'macos-latest' }}
       - name: Create conda environment
         run: |
           if [ "${{ matrix.os }}" == "macos-latest" ]; then
             sudo chown -R $USER: "$CONDA"
           fi
           source "$CONDA/etc/profile.d/conda.sh"
-          if [ "${{ matrix.python-version }}" >= "3.11" ]; then
-            conda create -y -n psi4env python=${{ matrix.python-version }} -c conda-forge
-          else
-            conda create -y -n psi4env python=${{ matrix.python-version }}
-          fi
+          conda create -y -n psi4env python=${{ matrix.python-version }} -c conda-forge
         shell: bash
       - name: Install PSI4
         uses: ./.github/actions/install-psi4
