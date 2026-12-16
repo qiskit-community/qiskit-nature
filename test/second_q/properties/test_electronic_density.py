@@ -89,22 +89,22 @@ class TestElectronicDensity(QiskitNatureTestCase):
                 rdm2_ba[1, 1, 1, 1] = 1.0
             elif size == 3:
                 rdm2[
-                    np.asarray([0, 0, 1, 1, 2, 2]),
-                    np.asarray([0, 0, 1, 1, 2, 2]),
-                    np.asarray([1, 2, 0, 2, 0, 1]),
-                    np.asarray([1, 2, 0, 2, 0, 1]),
+                    np.asarray([0, 0, 1, 1, 2, 2], dtype=np.intp),
+                    np.asarray([0, 0, 1, 1, 2, 2], dtype=np.intp),
+                    np.asarray([1, 2, 0, 2, 0, 1], dtype=np.intp),
+                    np.asarray([1, 2, 0, 2, 0, 1], dtype=np.intp),
                 ] = 1.0
                 rdm2[
-                    np.asarray([0, 0, 1, 1, 2, 2]),
-                    np.asarray([1, 2, 0, 2, 0, 1]),
-                    np.asarray([0, 0, 1, 1, 2, 2]),
-                    np.asarray([1, 2, 0, 2, 0, 1]),
+                    np.asarray([0, 0, 1, 1, 2, 2], dtype=np.intp),
+                    np.asarray([1, 2, 0, 2, 0, 1], dtype=np.intp),
+                    np.asarray([0, 0, 1, 1, 2, 2], dtype=np.intp),
+                    np.asarray([1, 2, 0, 2, 0, 1], dtype=np.intp),
                 ] = -1.0
                 rdm2_ba[
-                    np.asarray([0, 0, 0, 1, 1, 1, 2, 2, 2]),
-                    np.asarray([0, 0, 0, 1, 1, 1, 2, 2, 2]),
-                    np.asarray([0, 1, 2, 0, 1, 2, 0, 1, 2]),
-                    np.asarray([0, 1, 2, 0, 1, 2, 0, 1, 2]),
+                    np.asarray([0, 0, 0, 1, 1, 1, 2, 2, 2], dtype=np.intp),
+                    np.asarray([0, 0, 0, 1, 1, 1, 2, 2, 2], dtype=np.intp),
+                    np.asarray([0, 1, 2, 0, 1, 2, 0, 1, 2], dtype=np.intp),
+                    np.asarray([0, 1, 2, 0, 1, 2, 0, 1, 2], dtype=np.intp),
                 ] = 1.0
         expected = ElectronicIntegrals.from_raw_integrals(
             np.eye(size), rdm2, np.eye(size), rdm2, rdm2_ba, auto_index_order=False

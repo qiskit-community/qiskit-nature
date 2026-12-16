@@ -1,6 +1,6 @@
 # This code is part of a Qiskit project.
 #
-# (C) Copyright IBM 2022, 2023.
+# (C) Copyright IBM 2022, 2026.
 #
 # This code is licensed under the Apache License, Version 2.0. You may
 # obtain a copy of this license in the LICENSE.txt file in the root directory
@@ -14,19 +14,15 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, List, Sequence, Tuple, Union
+from types import EllipsisType
+from typing import List, Sequence, Tuple, Union
 
 import numpy as np
 from qiskit import QuantumRegister
 from qiskit.circuit import Gate, Qubit
 from qiskit.circuit.library import XGate, XXPlusYYGate
 
-# HACK: Sphinx fails to handle "ellipsis"
-# See https://github.com/python/typing/issues/684
-if TYPE_CHECKING:
-    _SliceAtom = Union[int, slice, "ellipsis"]
-else:
-    _SliceAtom = Union[int, slice, type(Ellipsis)]
+_SliceAtom = Union[int, slice, EllipsisType]
 
 _Slice = Union[_SliceAtom, Tuple[_SliceAtom, ...]]
 

@@ -201,7 +201,7 @@ def _check_two_body_symmetry(
         return np.allclose(
             two_body_tensor.data, permuted_tensor.data, rtol=rtol, atol=atol
         ) and np.array_equal(
-            two_body_tensor.coords, permuted_tensor.coords  # type: ignore[attr-defined]
+            two_body_tensor.coords, permuted_tensor.coords  # type: ignore[union-attr]
         )
 
     return np.allclose(two_body_tensor, permuted_tensor, rtol=rtol, atol=atol)
