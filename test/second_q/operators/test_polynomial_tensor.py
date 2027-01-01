@@ -780,6 +780,7 @@ class TestPolynomialTensor(QiskitNatureTestCase):
 
     def test_split(self):
         """Test PolynomialTensor.split"""
+        # pylint: disable=unbalanced-tuple-unpacking
         rand_ab = np.random.random((4, 4))
         poly_ab = PolynomialTensor({"+-": rand_ab})
 

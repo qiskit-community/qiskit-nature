@@ -963,7 +963,7 @@ class QEOM(ExcitedStatesSolver):
 
             # 4. Format aux_operators_eigenvalues
             indices_diag = np.diag_indices(size + 1)
-            indices_diag_as_list = list(zip(indices_diag[0], indices_diag[1]))
+            indices_diag_as_list = list(zip(indices_diag[0].tolist(), indices_diag[1].tolist()))
             for indice in indices_diag_as_list:
                 aux_operators_eigenvalues[indice] = {}
                 for aux_name in untap_aux_ops.keys():
@@ -973,7 +973,9 @@ class QEOM(ExcitedStatesSolver):
 
             # 5. Format transition_amplitudes
             indices_offdiag = np.triu_indices(size + 1, k=1)
-            indices_offdiag_as_list = list(zip(indices_offdiag[0], indices_offdiag[1]))
+            indices_offdiag_as_list = list(
+                zip(indices_offdiag[0].tolist(), indices_offdiag[1].tolist())
+            )
             for indice in indices_offdiag_as_list:
                 transition_amplitudes[indice] = {}
                 for aux_name in untap_aux_ops.keys():

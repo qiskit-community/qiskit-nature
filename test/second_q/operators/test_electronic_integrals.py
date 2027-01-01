@@ -1,6 +1,6 @@
 # This code is part of a Qiskit project.
 #
-# (C) Copyright IBM 2022, 2023.
+# (C) Copyright IBM 2022, 2026.
 #
 # This code is licensed under the Apache License, Version 2.0. You may
 # obtain a copy of this license in the LICENSE.txt file in the root directory
@@ -547,6 +547,7 @@ class TestElectronicIntegrals(QiskitNatureTestCase):
 
     def test_split(self):
         """Test ElectronicIntegrals.split"""
+        # pylint: disable=unbalanced-tuple-unpacking
         one_body_1 = np.random.random((4, 4))
         exp1a, exp1b = np.hsplit(one_body_1, [2])
         one_body_2 = np.random.random((4, 4))
