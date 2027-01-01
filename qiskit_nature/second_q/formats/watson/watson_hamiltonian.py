@@ -1,6 +1,6 @@
 # This code is part of a Qiskit project.
 #
-# (C) Copyright IBM 2022, 2023.
+# (C) Copyright IBM 2022, 2026.
 #
 # This code is licensed under the Apache License, Version 2.0. You may
 # obtain a copy of this license in the LICENSE.txt file in the root directory
@@ -15,7 +15,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Generator
+from typing import Generator, cast
 
 import numpy as np
 
@@ -70,7 +70,7 @@ class WatsonHamiltonian:
     ) -> Generator[tuple[complex, tuple[int, ...]], None, None]:
         if isinstance(array, np.ndarray):
             for index in np.ndindex(*array.shape):
-                value = array[index]
+                value = cast(complex, array[index])
                 if value:
                     yield value, tuple((-1) ** kinetic * (i + 1) for i in index)
         elif isinstance(array, SparseArray):

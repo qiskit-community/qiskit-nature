@@ -1,6 +1,6 @@
 # This code is part of a Qiskit project.
 #
-# (C) Copyright IBM 2022, 2025.
+# (C) Copyright IBM 2022, 2026.
 #
 # This code is licensed under the Apache License, Version 2.0. You may
 # obtain a copy of this license in the LICENSE.txt file in the root directory
@@ -448,7 +448,7 @@ class Tensor(np.lib.mixins.NDArrayOperatorsMixin, TolerancesMixin):
                     return False
                 if value.size != other_value.size:
                     return False
-                diff = value - other_value
+                diff = cast(SparseArray, value - other_value)
                 if diff.nnz != 0:
                     return False
                 return True
@@ -495,7 +495,7 @@ class Tensor(np.lib.mixins.NDArrayOperatorsMixin, TolerancesMixin):
             if other_is_sparse:
                 if value.ndim != other_value.ndim:
                     return False
-                diff = (value - other_value).todense()
+                diff = cast(SparseArray, value - other_value).todense()
                 if not np.allclose(
                     diff,
                     zeros_like(diff).todense(),
@@ -649,7 +649,7 @@ class Tensor(np.lib.mixins.NDArrayOperatorsMixin, TolerancesMixin):
         # We could consider using Rust in the future to improve upon this.
         if isinstance(self._array, np.ndarray):
             for index in np.ndindex(*self._array.shape):
-                yield self._array[index], index
+                yield cast(Number, self._array[index]), index
         else:
             _optionals.HAS_SPARSE.require_now("SparseArray")
             import sparse as sp  # pylint: disable=import-error

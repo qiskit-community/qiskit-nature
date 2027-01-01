@@ -320,7 +320,7 @@ class S4Integrals(SymmetricTwoBodyIntegrals):
         if isinstance(self._array, np.ndarray):
             for index in np.ndindex(*self._array.shape):
                 index = cast(Tuple[int, int], index)
-                value = self._array[index]
+                value = cast(Number, self._array[index])
                 for full_idx in self._full_index(index):
                     yield value, full_idx
         else:
@@ -439,7 +439,7 @@ class S8Integrals(SymmetricTwoBodyIntegrals):
         # We could consider using Rust in the future to improve upon this.
         if isinstance(self._array, np.ndarray):
             for index in np.ndindex(*self._array.shape):
-                value = self._array[index]
+                value = cast(Number, self._array[index])
                 for full_idx in self._full_index(index[0]):
                     yield value, full_idx
         else:
